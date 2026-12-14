@@ -20,6 +20,7 @@ namespace MUD.Modules.SelectionBox
         public static readonly int DashSpeedId = Shader.PropertyToID("_DashSpeed");
         public static readonly int DashDirectionId = Shader.PropertyToID("_DashDirection");
         public static readonly int DashTimeSourceId = Shader.PropertyToID("_DashTimeSource");
+        public static readonly int DashShapeId = Shader.PropertyToID("_DashShape");
         public static readonly int ModeId = Shader.PropertyToID("_Mode");
 
         /// <summary>Resolve style into shader-ready values for a rendered rect of <paramref name="rectSize"/> (world units).</summary>
@@ -38,6 +39,7 @@ namespace MUD.Modules.SelectionBox
             public float DashSpeed;
             public float DashDirection;
             public float DashTimeSource;
+            public float DashShape;
         }
 
         public static Resolved Resolve(in SelectionBoxStyle style, Vector2 rectSize, float pixelsPerUnit)
@@ -82,6 +84,7 @@ namespace MUD.Modules.SelectionBox
                 DashSpeed = style.DashSpeed,
                 DashDirection = style.DashDirection == 0f ? 1f : Mathf.Sign(style.DashDirection),
                 DashTimeSource = (float)style.DashTimeSource,
+                DashShape = (float)style.DashShape,
             };
         }
 
@@ -100,6 +103,7 @@ namespace MUD.Modules.SelectionBox
             material.SetFloat(DashSpeedId, r.DashSpeed);
             material.SetFloat(DashDirectionId, r.DashDirection);
             material.SetFloat(DashTimeSourceId, r.DashTimeSource);
+            material.SetFloat(DashShapeId, r.DashShape);
             material.SetFloat(ModeId, mode);
         }
 
@@ -118,8 +122,10 @@ namespace MUD.Modules.SelectionBox
             block.SetFloat(DashSpeedId, r.DashSpeed);
             block.SetFloat(DashDirectionId, r.DashDirection);
             block.SetFloat(DashTimeSourceId, r.DashTimeSource);
+            block.SetFloat(DashShapeId, r.DashShape);
             block.SetFloat(ModeId, mode);
         }
     }
 }
+
 

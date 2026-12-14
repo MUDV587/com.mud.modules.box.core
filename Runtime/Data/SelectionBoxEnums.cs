@@ -46,6 +46,13 @@ namespace MUD.Modules.SelectionBox
         Custom = 3,
     }
 
+    /// <summary>End shape of each dash segment.</summary>
+    public enum DashShape
+    {
+        Basic = 0,
+        Rounded = 1,
+    }
+
     /// <summary>Clock used to advance animated dashes.</summary>
     public enum DashTimeSource
     {

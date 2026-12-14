@@ -18,6 +18,7 @@ namespace MUD.Modules.SelectionBox
         WorldUnitStroke = 1 << 8,
         Layering = 1 << 9,
         NineSlice = 1 << 10,
+        DashShape = 1 << 11,
     }
 
     /// <summary>Render in a screen-space overlay.</summary>

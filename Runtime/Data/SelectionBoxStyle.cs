@@ -23,6 +23,8 @@ namespace MUD.Modules.SelectionBox
         public float DashOffset;
         public float DashScale;
 
+        public DashShape DashShape;
+
         // Dash animation
         public bool DashAnimated;
         public float DashSpeed;      // dash units per second
