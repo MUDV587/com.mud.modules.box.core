@@ -21,6 +21,7 @@ namespace MUD.Modules.SelectionBox
         public static readonly int DashDirectionId = Shader.PropertyToID("_DashDirection");
         public static readonly int DashTimeSourceId = Shader.PropertyToID("_DashTimeSource");
         public static readonly int DashShapeId = Shader.PropertyToID("_DashShape");
+        public static readonly int StrokeOffsetId = Shader.PropertyToID("_StrokeOffset");
         public static readonly int ModeId = Shader.PropertyToID("_Mode");
 
         /// <summary>Resolve style into shader-ready values for a rendered rect of <paramref name="rectSize"/> (world units).</summary>
@@ -31,6 +32,7 @@ namespace MUD.Modules.SelectionBox
             public float FillEnabled;
             public float StrokeEnabled;
             public float StrokeWidth;   // rect units
+            public float StrokeOffset;  // rect units
             public float CornerRadius;  // rect units
             public Vector4 RectSize;
             public Vector4 DashParams;  // length,gap,offset,enabled (rect units)
@@ -52,6 +54,7 @@ namespace MUD.Modules.SelectionBox
 
             // stroke width -> rect units
             float strokeWorld = Mathf.Max(0f, style.StrokeWidth) / (px ? ppu : 1f);
+            float strokeOffset = style.StrokeOffset / (px ? ppu : 1f);
 
             // corner radius -> rect units, clamped
             float corner = style.CornerRadius / (px ? ppu : 1f);
@@ -76,6 +79,7 @@ namespace MUD.Modules.SelectionBox
                 FillEnabled = style.FillEnabled ? 1f : 0f,
                 StrokeEnabled = style.StrokeEnabled ? 1f : 0f,
                 StrokeWidth = Mathf.Max(0.00001f, strokeWorld),
+                StrokeOffset = strokeOffset,
                 CornerRadius = corner,
                 RectSize = new Vector4(sizeX, sizeY, 0f, 0f),
                 DashParams = new Vector4(Mathf.Max(0.0001f, dashLen), Mathf.Max(0.0001f, gapLen), style.DashOffset, dashed ? 1f : 0f),
@@ -95,6 +99,7 @@ namespace MUD.Modules.SelectionBox
             material.SetFloat(FillEnabledId, r.FillEnabled);
             material.SetFloat(StrokeEnabledId, r.StrokeEnabled);
             material.SetFloat(StrokeWidthId, r.StrokeWidth);
+            material.SetFloat(StrokeOffsetId, r.StrokeOffset);
             material.SetFloat(CornerRadiusId, r.CornerRadius);
             material.SetVector(RectSizeId, r.RectSize);
             material.SetVector(DashParamsId, r.DashParams);
@@ -114,6 +119,7 @@ namespace MUD.Modules.SelectionBox
             block.SetFloat(FillEnabledId, r.FillEnabled);
             block.SetFloat(StrokeEnabledId, r.StrokeEnabled);
             block.SetFloat(StrokeWidthId, r.StrokeWidth);
+            block.SetFloat(StrokeOffsetId, r.StrokeOffset);
             block.SetFloat(CornerRadiusId, r.CornerRadius);
             block.SetVector(RectSizeId, r.RectSize);
             block.SetVector(DashParamsId, r.DashParams);
@@ -127,5 +133,6 @@ namespace MUD.Modules.SelectionBox
         }
     }
 }
+
 
 

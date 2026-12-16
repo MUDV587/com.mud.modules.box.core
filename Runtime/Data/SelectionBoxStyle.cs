@@ -14,6 +14,8 @@ namespace MUD.Modules.SelectionBox
         public Color StrokeColor;
         public bool StrokeEnabled;
         public float StrokeWidth;
+        /// <summary>Fill edge offset from the stroke's inner edge (same units as <see cref="StrokeWidth"/>): 0 touches, negative overlaps, positive gaps.</summary>
+        public float StrokeOffset;
         public StrokeSpace StrokeSpace;
         public SelectionBoxLineMode LineMode;
 
