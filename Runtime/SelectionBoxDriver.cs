@@ -31,8 +31,9 @@ namespace MUD.Modules.SelectionBox
 
         private void Awake()
         {
-            _input = inputSourceBehaviour as ISelectionBoxInputSource;
-            _renderer = rendererBehaviour as ISelectionBoxRenderer;
+            // Keep sources injected by other components' OnEnable, which may run before this Awake.
+            _input ??= inputSourceBehaviour as ISelectionBoxInputSource;
+            _renderer ??= rendererBehaviour as ISelectionBoxRenderer;
         }
 
         private void OnEnable()
