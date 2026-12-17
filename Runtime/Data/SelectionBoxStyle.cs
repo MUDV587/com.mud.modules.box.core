@@ -29,7 +29,7 @@ namespace MUD.Modules.SelectionBox
 
         // Dash animation
         public bool DashAnimated;
-        public float DashSpeed;      // dash units per second
+        public float DashSpeed;      // dash units per second; negative reverses
         public float DashDirection;  // +1 or -1
         public DashTimeSource DashTimeSource;
 
