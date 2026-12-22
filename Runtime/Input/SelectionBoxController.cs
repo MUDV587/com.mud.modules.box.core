@@ -30,9 +30,9 @@ namespace MUD.Modules.SelectionBox
 
         public void Cancel()
         {
-            if (Current.State == SelectionBoxState.Hidden) return;
             _hasActivePointer = false;
             ActivePointerId = int.MinValue;
+            if (Current.State == SelectionBoxState.Hidden) return;
             var rect = Current;
             rect.State = SelectionBoxState.Cancelled;
             SetCurrent(rect);

@@ -16,13 +16,10 @@ namespace MUD.Modules.SelectionBox
         public static readonly int RectSizeId = Shader.PropertyToID("_RectSize");
         public static readonly int DashParamsId = Shader.PropertyToID("_DashParams");
         public static readonly int DashScaleId = Shader.PropertyToID("_DashScale");
-        public static readonly int DashAnimatedId = Shader.PropertyToID("_DashAnimated");
-        public static readonly int DashSpeedId = Shader.PropertyToID("_DashSpeed");
-        public static readonly int DashDirectionId = Shader.PropertyToID("_DashDirection");
-        public static readonly int DashTimeSourceId = Shader.PropertyToID("_DashTimeSource");
         public static readonly int DashShapeId = Shader.PropertyToID("_DashShape");
         public static readonly int StrokeOffsetId = Shader.PropertyToID("_StrokeOffset");
         public static readonly int ModeId = Shader.PropertyToID("_Mode");
+        public static readonly int LineModeId = Shader.PropertyToID("_LineMode");
 
         /// <summary>Resolve style into shader-ready values for a rendered rect of <paramref name="rectSize"/> (world units).</summary>
         public struct Resolved
@@ -37,14 +34,16 @@ namespace MUD.Modules.SelectionBox
             public Vector4 RectSize;
             public Vector4 DashParams;  // length,gap,offset,enabled (rect units)
             public float DashScale;
-            public float DashAnimated;
-            public float DashSpeed;
-            public float DashDirection;
-            public float DashTimeSource;
             public float DashShape;
+            public float LineMode;
         }
 
-        public static Resolved Resolve(in SelectionBoxStyle style, Vector2 rectSize, float pixelsPerUnit)
+        /// <summary>
+        /// Resolve style into shader-ready values. <paramref name="animOffset"/> is the animated dash phase in
+        /// <see cref="SelectionBoxStyle.StrokeSpace"/> units, already advanced by the backend (use
+        /// <see cref="SelectionBoxRenderMath.AdvanceDash"/>). The shader does not advance time itself.
+        /// </summary>
+        public static Resolved Resolve(in SelectionBoxStyle style, Vector2 rectSize, float pixelsPerUnit, float animOffset = 0f, bool screenSpace = false)
         {
             float opacity = SelectionBoxRenderMath.ResolveOpacity(style);
             float ppu = pixelsPerUnit > SelectionBoxRenderMath.MinSize ? pixelsPerUnit : 1f;
@@ -56,21 +55,28 @@ namespace MUD.Modules.SelectionBox
             float strokeWorld = Mathf.Max(0f, style.StrokeWidth) / (px ? ppu : 1f);
             float strokeOffset = style.StrokeOffset / (px ? ppu : 1f);
 
-            // corner radius -> rect units, clamped
-            float corner = style.CornerRadius / (px ? ppu : 1f);
+            // corner radius is in rect-space units (screen px for Screen, world units for WorldXZ); shader rect units are world units
+            float corner = style.CornerRadius / (screenSpace ? ppu : 1f);
             float maxCorner = 0.5f * Mathf.Min(sizeX, sizeY);
             corner = Mathf.Clamp(corner, 0f, maxCorner < 0f ? 0f : maxCorner);
 
             // dash -> rect units
             bool dashed = style.LineMode != SelectionBoxLineMode.Solid;
-            float dashLen = style.DashLength;
-            float gapLen = style.GapLength;
+            float dashLen;
+            float gapLen;
             if (style.LineMode == SelectionBoxLineMode.Dotted)
             {
-                dashLen = Mathf.Max(0.0001f, strokeWorld);
-                gapLen = Mathf.Max(0.0001f, strokeWorld * 1.5f);
+                dashLen = strokeWorld;
+                gapLen = strokeWorld * 1.5f;
             }
-            if (px) { dashLen /= ppu; gapLen /= ppu; }
+            else
+            {
+                dashLen = style.DashLength;
+                gapLen = style.GapLength;
+                if (px) { dashLen /= ppu; gapLen /= ppu; }
+            }
+            float dashOffset = style.DashOffset + animOffset;
+            if (px) dashOffset /= ppu;
 
             return new Resolved
             {
@@ -82,13 +88,10 @@ namespace MUD.Modules.SelectionBox
                 StrokeOffset = strokeOffset,
                 CornerRadius = corner,
                 RectSize = new Vector4(sizeX, sizeY, 0f, 0f),
-                DashParams = new Vector4(Mathf.Max(0.0001f, dashLen), Mathf.Max(0.0001f, gapLen), style.DashOffset, dashed ? 1f : 0f),
+                DashParams = new Vector4(Mathf.Max(0.0001f, dashLen), Mathf.Max(0.0001f, gapLen), dashOffset, dashed ? 1f : 0f),
                 DashScale = Mathf.Max(0.0001f, style.DashScale),
-                DashAnimated = style.DashAnimated ? 1f : 0f,
-                DashSpeed = style.DashSpeed,
-                DashDirection = style.DashDirection == 0f ? 1f : Mathf.Sign(style.DashDirection),
-                DashTimeSource = (float)style.DashTimeSource,
                 DashShape = (float)style.DashShape,
+                LineMode = (float)style.LineMode,
             };
         }
 
@@ -104,11 +107,8 @@ namespace MUD.Modules.SelectionBox
             material.SetVector(RectSizeId, r.RectSize);
             material.SetVector(DashParamsId, r.DashParams);
             material.SetFloat(DashScaleId, r.DashScale);
-            material.SetFloat(DashAnimatedId, r.DashAnimated);
-            material.SetFloat(DashSpeedId, r.DashSpeed);
-            material.SetFloat(DashDirectionId, r.DashDirection);
-            material.SetFloat(DashTimeSourceId, r.DashTimeSource);
             material.SetFloat(DashShapeId, r.DashShape);
+            material.SetFloat(LineModeId, r.LineMode);
             material.SetFloat(ModeId, mode);
         }
 
@@ -124,11 +124,8 @@ namespace MUD.Modules.SelectionBox
             block.SetVector(RectSizeId, r.RectSize);
             block.SetVector(DashParamsId, r.DashParams);
             block.SetFloat(DashScaleId, r.DashScale);
-            block.SetFloat(DashAnimatedId, r.DashAnimated);
-            block.SetFloat(DashSpeedId, r.DashSpeed);
-            block.SetFloat(DashDirectionId, r.DashDirection);
-            block.SetFloat(DashTimeSourceId, r.DashTimeSource);
             block.SetFloat(DashShapeId, r.DashShape);
+            block.SetFloat(LineModeId, r.LineMode);
             block.SetFloat(ModeId, mode);
         }
     }

@@ -42,6 +42,7 @@ namespace MUD.Modules.SelectionBox
             _controller.Changed += OnChanged;
             _controller.Confirmed += OnConfirmed;
             _controller.Cancelled += OnCancelled;
+            PushSnapshot(_controller.Current);
         }
 
         private void OnDisable()
@@ -54,7 +55,7 @@ namespace MUD.Modules.SelectionBox
         private void Update() => _controller.Tick(_input);
 
         public void SetInputSource(ISelectionBoxInputSource source) => _input = source;
-        public void SetRenderer(ISelectionBoxRenderer renderer) { _renderer = renderer; SyncController(); }
+        public void SetRenderer(ISelectionBoxRenderer renderer) { _renderer = renderer; SyncController(); PushSnapshot(_controller.Current); }
 
         public void ApplyStyle(SelectionBoxStyle newStyle)
         {

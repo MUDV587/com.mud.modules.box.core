@@ -39,6 +39,27 @@ namespace MUD.Modules.SelectionBox.Tests
         }
 
         [Test]
+        public void Cancel_BeforeThreshold_ClearsPointerState()
+        {
+            var c = new SelectionBoxController { Space = SelectionBoxSpace.Screen, DragThresholdPixels = 10f };
+            bool cancelled = false;
+            c.Cancelled += _ => cancelled = true;
+
+            c.Feed(Pointer(new Vector2(0, 0), down: true, held: false, up: false, id: 1));
+            c.Feed(Pointer(new Vector2(1, 0), down: false, held: true, up: false, id: 1));
+            c.Feed(Pointer(new Vector2(1, 0), down: false, held: false, up: false, present: false, id: 1));
+
+            Assert.IsFalse(cancelled);
+            Assert.AreEqual(SelectionBoxState.Hidden, c.Current.State);
+            Assert.AreEqual(int.MinValue, c.ActivePointerId);
+
+            c.Feed(Pointer(new Vector2(0, 0), down: true, held: false, up: false, id: 2));
+            c.Feed(Pointer(new Vector2(50, 0), down: false, held: true, up: false, id: 2));
+            Assert.IsTrue(c.IsDragging);
+            Assert.AreEqual(2, c.ActivePointerId);
+        }
+
+        [Test]
         public void Drag_PastThreshold_ThenUp_Confirms()
         {
             var c = new SelectionBoxController { Space = SelectionBoxSpace.Screen, DragThresholdPixels = 4f };

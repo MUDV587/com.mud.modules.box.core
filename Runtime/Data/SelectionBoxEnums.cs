@@ -37,12 +37,14 @@ namespace MUD.Modules.SelectionBox
         WorldUnits = 1,
     }
 
-    /// <summary>Outline style. <see cref="Custom"/> == dashed with caller-supplied dash/gap lengths.</summary>
+    /// <summary>Outline style.</summary>
     public enum SelectionBoxLineMode
     {
         Solid = 0,
         Dashed = 1,
         Dotted = 2,
+        /// <summary>Behaves exactly like <see cref="Dashed"/>; kept for serialization compatibility.</summary>
+        [System.Obsolete("Use Dashed; Custom behaves identically.")]
         Custom = 3,
     }
 
