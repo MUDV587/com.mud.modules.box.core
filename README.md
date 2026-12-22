@@ -56,7 +56,7 @@ Every `ISelectionBoxRenderer` backend must follow these rules so swapping backen
 
 ## Package README template
 
-Each `com.mud.modules.selectionbox.render.*` README should include:
+Each `com.mud.modules.selectionbox.renderer.*` README should include:
 
 1. Feature/limitation table matching `Supports(...)`.
 2. Units and space notes (Screen implementation, WorldXZ placement, stroke placement).
