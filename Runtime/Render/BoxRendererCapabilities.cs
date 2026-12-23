@@ -1,10 +1,10 @@
 using UnityEngine;
 
-namespace MUD.Modules.SelectionBox
+namespace MUD.Modules.Box
 {
-    /// <summary>Feature flags a renderer can report via <see cref="ISelectionBoxRenderer.Supports"/>.</summary>
+    /// <summary>Feature flags a renderer can report via <see cref="IBoxRenderer.Supports"/>.</summary>
     [System.Flags]
-    public enum SelectionBoxFeature
+    public enum BoxFeature
     {
         None = 0,
         Screen = 1 << 0,
@@ -36,7 +36,7 @@ namespace MUD.Modules.SelectionBox
 
     public interface IStyleCapable
     {
-        void SetStyle(SelectionBoxStyle style);
+        void SetStyle(BoxStyle style);
     }
 
     public interface IDashAnimatedCapable
@@ -47,7 +47,7 @@ namespace MUD.Modules.SelectionBox
     /// <summary>Sorting/layering control for fill and outline.</summary>
     public interface ISpriteLayeredCapable
     {
-        void SetLayering(SelectionBoxLayering layering);
+        void SetLayering(BoxLayering layering);
     }
 
     /// <summary>9-slice border sprite. <paramref name="border"/> (L,B,R,T px) overrides the sprite's own border.</summary>

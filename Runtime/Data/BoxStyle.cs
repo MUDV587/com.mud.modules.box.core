@@ -1,12 +1,12 @@
 using UnityEngine;
 
-namespace MUD.Modules.SelectionBox
+namespace MUD.Modules.Box
 {
     /// <summary>
     /// Unified appearance for every renderer. Opacity multiplies both fill and stroke alpha.
     /// CornerRadius is in the rect's own units (screen px for Screen, world units for WorldXZ); it is clamped to half the smaller side.
     /// </summary>
-    public struct SelectionBoxStyle
+    public struct BoxStyle
     {
         public Color FillColor;
         public bool FillEnabled;
@@ -17,7 +17,7 @@ namespace MUD.Modules.SelectionBox
         /// <summary>Fill edge offset from the stroke's inner edge (same units as <see cref="StrokeWidth"/>): 0 touches, negative overlaps, positive gaps.</summary>
         public float StrokeOffset;
         public StrokeSpace StrokeSpace;
-        public SelectionBoxLineMode LineMode;
+        public BoxLineMode LineMode;
 
         // Dash (lengths share StrokeSpace; DashScale multiplies length+gap)
         public float DashLength;
@@ -36,7 +36,7 @@ namespace MUD.Modules.SelectionBox
         public float CornerRadius;
         public float OpacityMultiplier; // default 1; clamped to [0,1]
 
-        public static SelectionBoxStyle DefaultScreen => new SelectionBoxStyle
+        public static BoxStyle DefaultScreen => new BoxStyle
         {
             FillEnabled = true,
             FillColor = new Color(0.2f, 0.7f, 1f, 0.12f),
@@ -44,7 +44,7 @@ namespace MUD.Modules.SelectionBox
             StrokeColor = new Color(0.2f, 0.7f, 1f, 1f),
             StrokeWidth = 2f,
             StrokeSpace = StrokeSpace.ScreenPixels,
-            LineMode = SelectionBoxLineMode.Solid,
+            LineMode = BoxLineMode.Solid,
             DashLength = 8f,
             GapLength = 4f,
             DashOffset = 0f,
@@ -57,7 +57,7 @@ namespace MUD.Modules.SelectionBox
             OpacityMultiplier = 1f,
         };
 
-        public static SelectionBoxStyle DefaultWorld => new SelectionBoxStyle
+        public static BoxStyle DefaultWorld => new BoxStyle
         {
             FillEnabled = true,
             FillColor = new Color(0.2f, 0.7f, 1f, 0.10f),
@@ -65,7 +65,7 @@ namespace MUD.Modules.SelectionBox
             StrokeColor = new Color(0.2f, 0.9f, 1f, 1f),
             StrokeWidth = 0.03f,
             StrokeSpace = StrokeSpace.WorldUnits,
-            LineMode = SelectionBoxLineMode.Solid,
+            LineMode = BoxLineMode.Solid,
             DashLength = 0.25f,
             GapLength = 0.12f,
             DashOffset = 0f,
@@ -78,7 +78,7 @@ namespace MUD.Modules.SelectionBox
             OpacityMultiplier = 1f,
         };
 
-        public SelectionBoxStyle WithOpacity(float opacity)
+        public BoxStyle WithOpacity(float opacity)
         {
             var copy = this;
             copy.OpacityMultiplier = Mathf.Clamp01(opacity);

@@ -1,4 +1,4 @@
-namespace MUD.Modules.SelectionBox
+namespace MUD.Modules.Box
 {
     public struct RenderLayerRef
     {
@@ -16,20 +16,20 @@ namespace MUD.Modules.SelectionBox
         public static RenderLayerRef Default => new RenderLayerRef(0, 0, 0f);
     }
 
-    public struct SelectionBoxLayering
+    public struct BoxLayering
     {
         public RenderLayerRef Fill;
         public RenderLayerRef Outline;
 
-        public static SelectionBoxLayering Default => new SelectionBoxLayering
+        public static BoxLayering Default => new BoxLayering
         {
             Fill = RenderLayerRef.Default,
             Outline = RenderLayerRef.Default,
         };
 
-        public static SelectionBoxLayering SplitByOrder(int sortingLayerId, int fillOrder, int outlineOrder, float fillZ = 0f, float outlineZ = 0f)
+        public static BoxLayering SplitByOrder(int sortingLayerId, int fillOrder, int outlineOrder, float fillZ = 0f, float outlineZ = 0f)
         {
-            return new SelectionBoxLayering
+            return new BoxLayering
             {
                 Fill = new RenderLayerRef(sortingLayerId, fillOrder, fillZ),
                 Outline = new RenderLayerRef(sortingLayerId, outlineOrder, outlineZ),

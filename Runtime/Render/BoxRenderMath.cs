@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace MUD.Modules.SelectionBox
+namespace MUD.Modules.Box
 {
     /// <summary>Shared geometry/color math so every backend resolves style and space identically.</summary>
-    public static class SelectionBoxRenderMath
+    public static class BoxRenderMath
     {
         public const float MinSize = 0.0001f;
 
@@ -17,10 +17,10 @@ namespace MUD.Modules.SelectionBox
         }
 
         /// <summary>Clamped opacity from style (default styles set 1).</summary>
-        public static float ResolveOpacity(in SelectionBoxStyle style) => Clamp01(style.OpacityMultiplier);
+        public static float ResolveOpacity(in BoxStyle style) => Clamp01(style.OpacityMultiplier);
 
         /// <summary>Corner radius clamped to [0, min(w,h)/2].</summary>
-        public static float ResolveCornerRadius(in SelectionBoxStyle style, float width, float height)
+        public static float ResolveCornerRadius(in BoxStyle style, float width, float height)
         {
             float max = 0.5f * Mathf.Min(width, height);
             return Mathf.Clamp(style.CornerRadius, 0f, max < 0f ? 0f : max);
@@ -175,9 +175,9 @@ namespace MUD.Modules.SelectionBox
         /// The phase is derived from a shared clock, so every box animates in sync and overlapping
         /// boxes never fill each other's gaps. No-op for solid lines, disabled animation, or Manual time.
         /// </summary>
-        public static bool AdvanceDash(ref float animOffset, in SelectionBoxStyle style)
+        public static bool AdvanceDash(ref float animOffset, in BoxStyle style)
         {
-            if (style.LineMode == SelectionBoxLineMode.Solid || !style.DashAnimated) return false;
+            if (style.LineMode == BoxLineMode.Solid || !style.DashAnimated) return false;
             if (style.DashTimeSource == DashTimeSource.Manual) return false;
             float time = style.DashTimeSource == DashTimeSource.UnscaledDeltaTime ? Time.unscaledTime : Time.time;
             float direction = style.DashDirection < 0f ? -1f : 1f;

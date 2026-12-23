@@ -1,8 +1,8 @@
-﻿{
-    "name":  "com.mud.modules.selectionbox.core",
+{
+    "name":  "com.mud.modules.box.core",
     "version":  "0.1.0",
-    "displayName":  "MUD.Modules.SelectionBox.Core",
-    "description":  "Core contracts for runtime selection box interaction and rendering: snapshot data, input abstraction, controller, and renderer capabilities.",
+    "displayName":  "MUD.Modules.Box.Core",
+    "description":  "Shared box contracts for 2D rect rendering: snapshot data, style, layering, render math and material helpers.",
     "unity":  "2022.3",
     "license":  "MIT",
     "category":  "Framework",

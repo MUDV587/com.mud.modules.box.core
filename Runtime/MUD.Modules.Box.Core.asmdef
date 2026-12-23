@@ -1,6 +1,6 @@
 {
-  "name": "MUD.Modules.SelectionBox.Core",
-  "rootNamespace": "MUD.Modules.SelectionBox",
+  "name": "MUD.Modules.Box.Core",
+  "rootNamespace": "MUD.Modules.Box",
   "references": [],
   "includePlatforms": [],
   "excludePlatforms": [],

@@ -1,7 +1,7 @@
-namespace MUD.Modules.SelectionBox
+namespace MUD.Modules.Box
 {
     /// <summary>Lifecycle of a selection rect. Only Dragging/Confirmed are rendered.</summary>
-    public enum SelectionBoxState
+    public enum BoxState
     {
         Hidden = 0,
         Dragging = 1,
@@ -10,27 +10,19 @@ namespace MUD.Modules.SelectionBox
     }
 
     /// <summary>
-    /// Coordinate space of <see cref="SelectionBoxRectData.Rect"/>.
+    /// Coordinate space of <see cref="BoxRectData.Rect"/>.
     /// <list type="bullet">
     /// <item><see cref="Screen"/>: Unity screen pixels, origin bottom-left.</item>
     /// <item><see cref="WorldXZ"/>: world-space rect on the XZ ground plane; Rect.x→X, Rect.y→Z, at <c>worldY</c>.</item>
     /// </list>
     /// </summary>
-    public enum SelectionBoxSpace
+    public enum BoxSpace
     {
         Screen = 0,
         WorldXZ = 1,
     }
 
-    public enum PointerDeviceType
-    {
-        Unknown = 0,
-        Mouse = 1,
-        Touch = 2,
-        Pen = 3,
-    }
-
-    /// <summary>Unit for <see cref="SelectionBoxStyle.StrokeWidth"/> and dash lengths.</summary>
+    /// <summary>Unit for <see cref="BoxStyle.StrokeWidth"/> and dash lengths.</summary>
     public enum StrokeSpace
     {
         ScreenPixels = 0,
@@ -38,7 +30,7 @@ namespace MUD.Modules.SelectionBox
     }
 
     /// <summary>Outline style.</summary>
-    public enum SelectionBoxLineMode
+    public enum BoxLineMode
     {
         Solid = 0,
         Dashed = 1,
@@ -60,7 +52,7 @@ namespace MUD.Modules.SelectionBox
     {
         DeltaTime = 0,
         UnscaledDeltaTime = 1,
-        /// <summary>No automatic advance; only <see cref="SelectionBoxStyle.DashOffset"/> is used.</summary>
+        /// <summary>No automatic advance; only <see cref="BoxStyle.DashOffset"/> is used.</summary>
         Manual = 2,
     }
 }

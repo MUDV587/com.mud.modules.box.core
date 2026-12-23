@@ -1,14 +1,14 @@
-# MUD.Modules.SelectionBox.Core
+# MUD.Modules.Box.Core
 
 Shared data, input controllers, and renderer contracts for SelectionBox backend packages.
 
 ## Renderer contract
 
-Every `ISelectionBoxRenderer` backend must follow these rules so swapping backends does not change behavior.
+Every `IBoxRenderer` backend must follow these rules so swapping backends does not change behavior.
 
 ### State and visibility
 
-- `Apply(in SelectionBoxSnapshot)` is authoritative: it replaces the stored snapshot and sets visibility from `snapshot.IsVisible`.
+- `Apply(in BoxSnapshot)` is authoritative: it replaces the stored snapshot and sets visibility from `snapshot.IsVisible`.
 - `SetVisible(false)` hides immediately; `SetVisible(true)` cannot show a snapshot whose `IsVisible` is false. The next `Apply` resets the gate.
 - `IsVisible` must report `_visible && _snapshot.IsVisible`.
 - `IsSupported` reports whether the backend can render in the current environment (required component/material/camera references present).
@@ -16,14 +16,14 @@ Every `ISelectionBoxRenderer` backend must follow these rules so swapping backen
 
 ### Spaces and geometry
 
-- `SelectionBoxSpace.Screen`: `Rect` is in screen pixels, origin bottom-left. It must match that rect exactly on screen regardless of camera projection or rotation (overlay semantics), and must not depend on a world plane.
-- `SelectionBoxSpace.WorldXZ`: `Rect.x` → world X, `Rect.y` → world Z, placed at `worldY` plus layering Z offset. Drawn flat facing +Y.
-- `CornerRadius` is clamped to `[0, min(width, height) / 2]` using `SelectionBoxRenderMath.ResolveCornerRadius` (rect units).
+- `BoxSpace.Screen`: `Rect` is in screen pixels, origin bottom-left. It must match that rect exactly on screen regardless of camera projection or rotation (overlay semantics), and must not depend on a world plane.
+- `BoxSpace.WorldXZ`: `Rect.x` → world X, `Rect.y` → world Z, placed at `worldY` plus layering Z offset. Drawn flat facing +Y.
+- `CornerRadius` is clamped to `[0, min(width, height) / 2]` using `BoxRenderMath.ResolveCornerRadius` (rect units).
 
 ### Style, units, and math
 
-- Opacity: both fill and stroke colors use `SelectionBoxRenderMath.WithOpacity(color, ResolveOpacity(style))`; alpha ≤ 0.001 is treated as invisible.
-- Shared conversions live in `SelectionBoxRenderMath`; do not re-derive them per backend:
+- Opacity: both fill and stroke colors use `BoxRenderMath.WithOpacity(color, ResolveOpacity(style))`; alpha ≤ 0.001 is treated as invisible.
+- Shared conversions live in `BoxRenderMath`; do not re-derive them per backend:
   - `LengthToPixels(value, space, ppu)` / `LengthFromPixels(value, space, ppu)` for stroke width, dash/gap, and dash offset.
   - `AdvanceDash(ref animOffset, style)` for the shared dash animation clock/direction.
 - `StrokeSpace.ScreenPixels` values are screen pixels; `WorldUnits` values are world/rect units.
@@ -40,7 +40,7 @@ Every `ISelectionBoxRenderer` backend must follow these rules so swapping backen
 
 ### Layering
 
-- `SelectionBoxLayering.Fill` / `Outline` hold `RenderLayerRef(SortingLayerId, SortingOrder, ZOffset)`.
+- `BoxLayering.Fill` / `Outline` hold `RenderLayerRef(SortingLayerId, SortingOrder, ZOffset)`.
 - 2D/UI backends map `SortingLayerId`/`SortingOrder` to their sorting system; world-space backends honor `ZOffset` along the view/depth axis. Fill is drawn behind outline.
 - A backend that cannot honor one of those axes documents it in its README (e.g. ALINE `Screen` ignores ZOffset).
 
@@ -56,7 +56,7 @@ Every `ISelectionBoxRenderer` backend must follow these rules so swapping backen
 
 ## Package README template
 
-Each `com.mud.modules.selectionbox.renderer.*` README should include:
+Each `com.mud.modules.box.renderer.*` README should include:
 
 1. Feature/limitation table matching `Supports(...)`.
 2. Units and space notes (Screen implementation, WorldXZ placement, stroke placement).

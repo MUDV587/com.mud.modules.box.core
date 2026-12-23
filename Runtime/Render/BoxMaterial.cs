@@ -1,9 +1,9 @@
 using UnityEngine;
 
-namespace MUD.Modules.SelectionBox
+namespace MUD.Modules.Box
 {
     /// <summary>Shader property ids + style→material mapping shared by the shader and URP backends.</summary>
-    public static class SelectionBoxMaterial
+    public static class BoxMaterial
     {
         public const string ShaderName = "MUD/SelectionBox/Rect";
 
@@ -40,15 +40,15 @@ namespace MUD.Modules.SelectionBox
 
         /// <summary>
         /// Resolve style into shader-ready values. <paramref name="animOffset"/> is the animated dash phase in
-        /// <see cref="SelectionBoxStyle.StrokeSpace"/> units, already advanced by the backend (use
-        /// <see cref="SelectionBoxRenderMath.AdvanceDash"/>). The shader does not advance time itself.
+        /// <see cref="BoxStyle.StrokeSpace"/> units, already advanced by the backend (use
+        /// <see cref="BoxRenderMath.AdvanceDash"/>). The shader does not advance time itself.
         /// </summary>
-        public static Resolved Resolve(in SelectionBoxStyle style, Vector2 rectSize, float pixelsPerUnit, float animOffset = 0f, bool screenSpace = false)
+        public static Resolved Resolve(in BoxStyle style, Vector2 rectSize, float pixelsPerUnit, float animOffset = 0f, bool screenSpace = false)
         {
-            float opacity = SelectionBoxRenderMath.ResolveOpacity(style);
-            float ppu = pixelsPerUnit > SelectionBoxRenderMath.MinSize ? pixelsPerUnit : 1f;
-            float sizeX = Mathf.Max(SelectionBoxRenderMath.MinSize, rectSize.x);
-            float sizeY = Mathf.Max(SelectionBoxRenderMath.MinSize, rectSize.y);
+            float opacity = BoxRenderMath.ResolveOpacity(style);
+            float ppu = pixelsPerUnit > BoxRenderMath.MinSize ? pixelsPerUnit : 1f;
+            float sizeX = Mathf.Max(BoxRenderMath.MinSize, rectSize.x);
+            float sizeY = Mathf.Max(BoxRenderMath.MinSize, rectSize.y);
             bool px = style.StrokeSpace == StrokeSpace.ScreenPixels;
 
             // stroke width -> rect units
@@ -61,10 +61,10 @@ namespace MUD.Modules.SelectionBox
             corner = Mathf.Clamp(corner, 0f, maxCorner < 0f ? 0f : maxCorner);
 
             // dash -> rect units
-            bool dashed = style.LineMode != SelectionBoxLineMode.Solid;
+            bool dashed = style.LineMode != BoxLineMode.Solid;
             float dashLen;
             float gapLen;
-            if (style.LineMode == SelectionBoxLineMode.Dotted)
+            if (style.LineMode == BoxLineMode.Dotted)
             {
                 dashLen = strokeWorld;
                 gapLen = strokeWorld * 1.5f;
@@ -80,8 +80,8 @@ namespace MUD.Modules.SelectionBox
 
             return new Resolved
             {
-                Fill = SelectionBoxRenderMath.WithOpacity(style.FillColor, opacity),
-                Stroke = SelectionBoxRenderMath.WithOpacity(style.StrokeColor, opacity),
+                Fill = BoxRenderMath.WithOpacity(style.FillColor, opacity),
+                Stroke = BoxRenderMath.WithOpacity(style.StrokeColor, opacity),
                 FillEnabled = style.FillEnabled ? 1f : 0f,
                 StrokeEnabled = style.StrokeEnabled ? 1f : 0f,
                 StrokeWidth = Mathf.Max(0.00001f, strokeWorld),
