@@ -51,9 +51,16 @@ namespace MUD.Modules.Box
             float sizeY = Mathf.Max(BoxRenderMath.MinSize, rectSize.y);
             bool px = style.StrokeSpace == StrokeSpace.ScreenPixels;
 
+            Color fill = BoxRenderMath.WithOpacity(style.FillColor, opacity);
+            Color stroke = BoxRenderMath.WithOpacity(style.StrokeColor, opacity);
+
             // stroke width -> rect units
             float strokeWorld = Mathf.Max(0f, style.StrokeWidth) / (px ? ppu : 1f);
             float strokeOffset = style.StrokeOffset / (px ? ppu : 1f);
+            // Treat a disabled, transparent or zero-width stroke as invisible so the fill
+            // is not inset by a stroke that is not drawn (matches the CPU backends).
+            bool strokeVisible = style.StrokeEnabled && stroke.a > 0.001f && strokeWorld > 0.00001f;
+            bool fillVisible = style.FillEnabled && fill.a > 0.001f;
 
             // corner radius is in rect-space units (screen px for Screen, world units for WorldXZ); shader rect units are world units
             float corner = style.CornerRadius / (screenSpace ? ppu : 1f);
@@ -80,10 +87,10 @@ namespace MUD.Modules.Box
 
             return new Resolved
             {
-                Fill = BoxRenderMath.WithOpacity(style.FillColor, opacity),
-                Stroke = BoxRenderMath.WithOpacity(style.StrokeColor, opacity),
-                FillEnabled = style.FillEnabled ? 1f : 0f,
-                StrokeEnabled = style.StrokeEnabled ? 1f : 0f,
+                Fill = fill,
+                Stroke = stroke,
+                FillEnabled = fillVisible ? 1f : 0f,
+                StrokeEnabled = strokeVisible ? 1f : 0f,
                 StrokeWidth = Mathf.Max(0.00001f, strokeWorld),
                 StrokeOffset = strokeOffset,
                 CornerRadius = corner,

@@ -71,7 +71,10 @@ float SelectionBoxOutlineAlpha(float2 uv, float2 rectSize, float strokeWidth, fl
                                float lineMode, float dashLength, float gapLength, float dashOffset, float dashShape)
 {
     float sw = max(strokeWidth, 0.0001);
-    float2 size = max(rectSize, float2(sw, sw));
+    // Keep the SDF in the rect's own aspect. Expanding size to strokeWidth would stretch the
+    // uv mapping into a square and distort rounded corners (and the solid-fill trick that
+    // passes strokeWidth = max(w, h)); a stroke wider than the rect simply covers it.
+    float2 size = max(rectSize, float2(0.0001, 0.0001));
     float2 halfSize = size * 0.5;
     float2 p = (uv - 0.5) * size;
     float r = clamp(cornerRadius, 0.0, min(halfSize.x, halfSize.y));
@@ -89,7 +92,8 @@ float SelectionBoxOutlineAlpha(float2 uv, float2 rectSize, float strokeWidth, fl
     float local = s - dashOffset;
     local = local - floor(local / period) * period;
 
-    if (lineMode < 1.5)
+    // Dotted is mode 2; every other non-solid value (Dashed = 1, legacy Custom = 3) is dashed.
+    if (lineMode < 1.5 || lineMode > 2.5)
     {
         float aaS = max(fwidth(s), 1e-5);
         float m = smoothstep(-aaS, aaS, local) * smoothstep(-aaS, aaS, dash - local);

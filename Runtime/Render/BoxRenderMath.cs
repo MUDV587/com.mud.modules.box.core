@@ -36,18 +36,9 @@ namespace MUD.Modules.Box
 
             var ray = cam.ScreenPointToRay(new Vector3(screen.x, screen.y, 0f));
             var plane = new Plane(Vector3.up, new Vector3(0f, worldY, 0f));
-            if (plane.Raycast(ray, out float enter))
-            {
-                var p = ray.GetPoint(enter);
-                xz = new Vector2(p.x, p.z);
-                return true;
-            }
-
-            // Fallback: project at a sensible distance, then flatten to the plane.
-            float dist = Mathf.Abs(cam.transform.position.y - worldY);
-            if (dist < 0.01f) dist = 10f;
-            var wp = cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, dist));
-            xz = new Vector2(wp.x, wp.z);
+            if (!plane.Raycast(ray, out float enter)) return false;
+            var p = ray.GetPoint(enter);
+            xz = new Vector2(p.x, p.z);
             return true;
         }
 

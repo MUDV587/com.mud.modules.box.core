@@ -72,6 +72,38 @@ namespace MUD.Modules.Box.Tests
         }
 
         [Test]
+        public void Resolve_TransparentOrZeroWidthStroke_IsDisabled()
+        {
+            var transparent = BoxStyle.DefaultScreen;
+            transparent.StrokeColor = new Color(0.2f, 0.7f, 1f, 0f);
+            transparent.FillColor = new Color(0.2f, 0.7f, 1f, 0.5f);
+            var r1 = BoxMaterial.Resolve(transparent, new Vector2(100f, 50f), 1f);
+            Assert.AreEqual(0f, r1.StrokeEnabled, 1e-5f);
+            Assert.AreEqual(1f, r1.FillEnabled, 1e-5f);
+            Assert.AreEqual(0.5f, r1.Fill.a, 1e-5f);
+
+            var zeroWidth = BoxStyle.DefaultScreen;
+            zeroWidth.StrokeWidth = 0f;
+            var r2 = BoxMaterial.Resolve(zeroWidth, new Vector2(100f, 50f), 1f);
+            Assert.AreEqual(0f, r2.StrokeEnabled, 1e-5f);
+        }
+
+        [Test]
+        public void TryScreenToWorldXZ_ReturnsFalse_WhenRayMissesPlane()
+        {
+            var camGo = new GameObject("BoxRenderMathMissCamera");
+            var cam = camGo.AddComponent<Camera>();
+            try
+            {
+                cam.transform.position = new Vector3(0f, 5f, 0f);
+                // Looking straight up: every ray has a positive Y component, so none reaches the y = 0 plane below.
+                cam.transform.rotation = Quaternion.Euler(-90f, 0f, 0f);
+                Assert.IsFalse(BoxRenderMath.TryScreenToWorldXZ(cam, new Vector2(0f, 0f), 0f, out _));
+            }
+            finally { Object.DestroyImmediate(camGo); }
+        }
+
+        [Test]
         public void AdvanceDash_UsesSharedClock_AndRespectsMode()
         {
             var style = BoxStyle.DefaultScreen;
